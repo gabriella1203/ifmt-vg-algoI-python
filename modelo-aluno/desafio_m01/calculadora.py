@@ -1,3 +1,33 @@
 # Desafio M01 · Calculadora de terminal
 # Enunciado: aulas/M01_fundamentos/desafio/apostila.md no material do curso
 
+def calculadora():
+    print("Calculadora")
+    print("Operações: +, -, *, /")
+
+    try:
+        numero1 = float(input("Digite o primeiro número: "))
+        operacao = input("Digite a operação (+, -, *, /): ")
+        numero2 = float(input("Digite o segundo número: "))
+
+        if operacao == "+":
+            resultado = numero1 + numero2
+        elif operacao == "-":
+            resultado = numero1 - numero2
+        elif operacao == "*":
+            resultado = numero1 * numero2
+        elif operacao == "/":
+            if numero2 == 0:
+                print("Erro: não é possível dividir por zero.")
+                return
+            resultado = numero1 / numero2
+        else:
+            print("Operação inválida.")
+            return
+
+        print(f"Resultado: {resultado}")
+    except ValueError:
+        print("Erro: digite apenas números válidos.")
+
+
+calculadora()
